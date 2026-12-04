@@ -82,7 +82,7 @@ export default function CareerModal() {
                 {showDropdown && (
                   <div className={style.dropdown}>
                     {tabs.map((tab) => (
-                      <button key={tab.title} className={style.dropDownItem} onClick={() => selectTab(tab)} type="button">
+                      <button key={tab.title} className={style.dropdownItem} onClick={() => selectTab(tab)} type="button">
                         {tab.title}
                       </button>
                     ))}

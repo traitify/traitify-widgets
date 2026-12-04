@@ -156,6 +156,8 @@ $outer-padding: $buffer;
   align-items: center;
   display: flex;
   justify-content: center;
+
+  .link { @include buttonDark("theme"); }
 }
 .instructions {
   background: url("https://cdn.traitify.com/assets/images/js/instructions_slide.jpg") no-repeat center center;

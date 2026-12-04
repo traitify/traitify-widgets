@@ -15,7 +15,14 @@
     }
 
     textarea {
+      font: inherit;
+      border: $border-width solid;
+      padding: $buffer-sm;
       resize: vertical;
+
+      @include theme("background", "input");
+      @include theme("border-color", "border");
+      @include theme("color", "text");
     }
 
     label {
@@ -46,7 +53,7 @@
   }
 
   .cancelBtn {
-    @include buttonLight("text-dark");
+    @include buttonLight("input");
     @include theme("border-color", "border-light");
     border: $border-width solid;
   }

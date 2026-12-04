@@ -67,7 +67,8 @@
   }
 }
 
-.legendToggle {
+.careerHelp .legendToggle,
+.legend .legendToggle {
   @include theme("background", "background");
   color: #8e8e8e;
 }

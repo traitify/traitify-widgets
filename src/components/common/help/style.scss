@@ -15,7 +15,15 @@
 
   .cancel { @include buttonOutline(); }
   .submit { @include buttonDark("theme"); }
+  .disabled {
+    cursor: not-allowed;
+
+    @include buttonDark("inactive");
+  }
 }
+
+.error { @include theme("color", "danger"); }
+.submitted { @include theme("color", "success"); }
 
 .divider {
   margin-bottom: $buffer-sm;

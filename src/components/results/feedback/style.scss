@@ -40,6 +40,21 @@
   justify-content: center;
   gap: $buffer;
 
+  .me,
+  .notMe {
+    border-radius: $border-radius-sm;
+    padding: $buffer * 0.75 $buffer * 3;
+    text-align: center;
+
+    @include theme("color", "text-light");
+
+    &:focus {
+      outline-offset: -1px;
+      outline-style: solid;
+      outline-width: 1px;
+    }
+  }
+
   .me {
     @include theme("background-color", "me");
 
@@ -55,20 +70,6 @@
     &:active,
     &:hover {
       @include theme("background-color", "not-me-active");
-    }
-  }
-
-  >button {
-    padding: $buffer * 0.75 $buffer * 3;
-    text-align: center;
-    border-radius: $border-radius-sm;
-
-    @include theme("color", "text-light");
-
-    &:focus {
-      outline-offset: -1px;
-      outline-style: solid;
-      outline-width: 1px;
     }
   }
 }

@@ -66,7 +66,7 @@ export default function CareerFilter() {
         <div className={style.row}>
           <div className={style.search}>
             <label className={style.label} htmlFor="traitify-career-search">{translate("common.search")}</label>
-            <input className={style.searchFieldLG} value={filters.search || ""} id="traitify-career-search" name="search" placeholder={translate("common.search")} type="text" onChange={onChange} />
+            <input className={style.searchFieldLg} value={filters.search || ""} id="traitify-career-search" name="search" placeholder={translate("common.search")} type="text" onChange={onChange} />
             <input className={style.searchField} value={filters.search || ""} id="traitify-career-search" name="search" placeholder={translate("common.search")} type="text" onChange={liveSearch} />
           </div>
           <div className={style.location}>

@@ -65,11 +65,13 @@
 %dropdown {
   border: $border-width solid;
   display: block;
+  font: inherit;
   padding: $buffer-sm $buffer;
   width: 100%;
 
-  @include theme("background", "background");
+  @include theme("background", "input");
   @include theme("border-color", "border");
+  @include theme("color", "text");
 }
 
 %heading { @include heading(); }

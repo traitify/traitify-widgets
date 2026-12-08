@@ -81,6 +81,8 @@
 }
 
 @mixin theme($prop, $name) {
+  @if not map.has-key($color-scheme-default, $name) { @error "Unknown theme color \"#{$name}\""; }
+
   #{$prop}: map.get($color-scheme-default, $name);
   #{$prop}: var(--private-traitify-#{$name});
 }

@@ -12,8 +12,8 @@ export const settingsQuery = selector({
   get: async({get}) => {
     const http = get(httpState);
     const cache = get(cacheState);
-    const cacheKey = get(safeCacheKeyState({id: http.authKey || "none", type: "settings"}));
-    const cached = cache.get(cacheKey);
+    const cacheKey = http.authKey && get(safeCacheKeyState({id: http.authKey, type: "settings"}));
+    const cached = cacheKey && cache.get(cacheKey);
     if(cached) { return cached; }
 
     const path = "/organizations/settings";
@@ -29,7 +29,7 @@ export const settingsQuery = selector({
       (newObject, key) => ({...newObject, [camelCase(key)]: response[key]}),
       {}
     );
-    cache.set(cacheKey, settings, {expiresIn: 60 * 60 * 3});
+    if(cacheKey) { cache.set(cacheKey, settings, {expiresIn: 60 * 60 * 3}); }
 
     return settings;
   },
@@ -40,8 +40,8 @@ export const translationsQuery = selector({
   get: async({get}) => {
     const http = get(httpState);
     const cache = get(cacheState);
-    const cacheKey = get(safeCacheKeyState({id: http.authKey || "none", type: "translations"}));
-    const cached = cache.get(cacheKey);
+    const cacheKey = http.authKey && get(safeCacheKeyState({id: http.authKey, type: "translations"}));
+    const cached = cacheKey && cache.get(cacheKey);
     if(cached) { return cached; }
 
     const path = "/xavier/translations";
@@ -53,7 +53,7 @@ export const translationsQuery = selector({
       return;
     }
 
-    cache.set(cacheKey, response, {expiresIn: 60 * 60 * 3});
+    if(cacheKey) { cache.set(cacheKey, response, {expiresIn: 60 * 60 * 3}); }
 
     return response;
   },

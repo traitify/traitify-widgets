@@ -2,6 +2,7 @@ import Component from "components/results/cognitive/chart";
 import ComponentHandler from "support/component-handler";
 import {
   mockCognitiveAssessment,
+  mockSettings,
   useCognitiveAssessment
 } from "support/container/http";
 import {mockOption, useOptions} from "support/container/options";
@@ -42,8 +43,23 @@ describe("Results.CognitiveChart", () => {
     expect(component.tree).toMatchSnapshot();
   });
 
+  it("renders component if legacy enabled outside dash", async() => {
+    mockSettings({show_legacy_cognitive_results: true});
+    component = await ComponentHandler.setup(Component);
+
+    expect(component.tree).toMatchSnapshot();
+  });
+
   it("renders nothing if disabled", async() => {
     mockOption("disabledComponents", ["CognitiveChart"]);
+    component = await ComponentHandler.setup(Component);
+
+    expect(component.tree).toMatchSnapshot();
+  });
+
+  it("renders nothing if legacy enabled in dash", async() => {
+    mockOption("disabledComponentsScope", "dash");
+    mockSettings({show_legacy_cognitive_results: true});
     component = await ComponentHandler.setup(Component);
 
     expect(component.tree).toMatchSnapshot();

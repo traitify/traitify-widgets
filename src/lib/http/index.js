@@ -43,11 +43,11 @@ export default class Http {
     const graphql = typeof params === "string";
     const headers = {
       "Accept": "application/json",
-      "Authorization": `Basic ${btoa(`${this.authKey}:x`)}`,
       "Content-Type": graphql ? "application/graphql" : "application/json",
       "X-Traitify-Widgets-Source": SOURCE,
       "X-Traitify-Widgets-Version": VERSION
     };
+    if(this.authKey) { headers.Authorization = `Basic ${btoa(`${this.authKey}:x`)}`; }
     const options = {headers, method};
     let url = [this.host, version === undefined ? this.version : version].filter(Boolean).join("/");
     url = `${url}${path}`;

@@ -117,6 +117,13 @@ describe("Http", () => {
       );
     });
 
+    it("omits authorization without an authKey", () => {
+      http.authKey = undefined;
+      http.request({method: "GET", path: "/profiles"});
+
+      expect(lastHeaders()).not.toHaveProperty("Authorization");
+    });
+
     it("triggers request listeners with the built request", () => {
       const onRequest = jest.fn().mockName("onRequest");
       http.listener.on("Http.request", onRequest);

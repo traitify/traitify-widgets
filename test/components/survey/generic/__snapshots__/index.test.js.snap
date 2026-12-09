@@ -176,7 +176,6 @@ exports[`Survey.Generic submit submits query 1`] = `
     "body": "{"query":"\\n  mutation($answers: [Answers]!, $id: ID!) {\\n    updateAssessment(answers: $answers, id: $id) {\\n      completedAt\\n      id\\n      isSkipped\\n      localeKey\\n      overallScore\\n      profileId\\n      responses {\\n        isCorrect\\n        questionId\\n        questionText\\n        selectedResponseOptionId\\n        setImage\\n        responseOptions {\\n          isCorrect\\n          responseOptionId\\n          responseOptionText\\n        }\\n      }\\n      startedAt\\n      survey {\\n        conclusions\\n        id\\n        instructionButton\\n        instructions\\n        name\\n        questionSets {\\n          setImage\\n          text\\n          questions {\\n            id\\n            text\\n            responseOptions {\\n              id\\n              text\\n            }\\n          }\\n        }\\n      }\\n      surveyId\\n      surveyName\\n      totalCorrectResponses\\n      totalIncorrectResponses\\n    }\\n  }\\n","variables":{"answers":[{"questionId":"question-1","selectedResponseOptionId":"response-1a"},{"questionId":"question-2","selectedResponseOptionId":"response-2a"}],"id":"generic-xyz"}}",
     "headers": {
       "Accept": "application/json",
-      "Authorization": "Basic dW5kZWZpbmVkOng=",
       "Content-Type": "application/json",
       "X-Request-Id": "widget-test.aaaaaa",
       "X-Traitify-Widgets-Source": "test",

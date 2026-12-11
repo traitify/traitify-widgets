@@ -34,18 +34,10 @@ $v-pill-active-buffer-y: ($v-pill-active-height - $v-pill-height) * -0.5;
     .ranks { @include buffer("margin-top"); }
   }
 }
-.horizontal, .vertical {
-  .active {
-    &.high::before { @include theme("background", "rank-high"); }
-    &.low::before { @include theme("background", "rank-low"); }
-    &.medium::before { @include theme("background", "rank-medium"); }
-    &.other::before { @include theme("background", "rank-other"); }
-  }
-  .high { @include theme("background", "rank-high-light"); }
-  .low { @include theme("background", "rank-low-light"); }
-  .medium { @include theme("background", "rank-medium-light"); }
-  .other { @include theme("background", "rank-other-light"); }
-}
+.high { @include theme("background", "rank-high"); }
+.low { @include theme("background", "rank-low"); }
+.medium { @include theme("background", "rank-medium"); }
+.other { @include theme("background", "rank-other"); }
 .horizontal {
   display: flex;
   justify-content: center;

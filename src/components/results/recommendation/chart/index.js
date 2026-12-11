@@ -38,9 +38,9 @@ function RecommendationChart({combined = false}) {
   return (
     <div className={[style.container, combined && style.combined].filter(Boolean).join(" ")}>
       <div className={style.ranks}>
-        {ranks.map(({color, label, rank}) => (
+        {ranks.map(({label, rank}) => (
           <div key={rank} className={style.chartLegendContainer}>
-            <div className={style.chartLegendColor} style={{background: color}} />
+            <div className={[style.chartLegendColor, style[rank]].join(" ")} />
             <div>{label || translate(`results.benchmarks.level.${rank}`)}</div>
           </div>
         ))}
@@ -55,11 +55,10 @@ function RecommendationChart({combined = false}) {
         </div>
         {data.map(({competency, data: points, type}) => (
           <div key={type.id} className={style.column}>
-            {reverse(points).map(({active, color, rank}, index) => (
+            {reverse(points).map(({active, rank}, index) => (
               <div
                 key={index} /* eslint-disable-line react/no-array-index-key */
                 className={[active && style.active, style[rank]].filter(Boolean).join(" ")}
-                style={{background: color}}
               />
             ))}
             <div className={style.name}>{competency.name}</div>
@@ -74,11 +73,10 @@ function RecommendationChart({combined = false}) {
           <div className={style.grid}>
             {data.map(({data: points, type}) => (
               <div key={type.id} className={style.row}>
-                {points.map(({active, color, rank}, index) => (
+                {points.map(({active, rank}, index) => (
                   <div
                     key={index} /* eslint-disable-line react/no-array-index-key */
                     className={[active && style.active, style[rank]].filter(Boolean).join(" ")}
-                    style={{background: color}}
                   />
                 ))}
               </div>

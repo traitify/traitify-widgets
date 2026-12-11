@@ -19,9 +19,7 @@ $pill-active-radius: 6px;
 }
 .chart {
   .active {
-    &.high { @include theme("background", "rank-high"); }
-    &.low { @include theme("background", "rank-low"); }
-    &.high, &.low {
+    &.high, &.low, &.other {
       border-radius: $pill-active-radius;
       height: $pill-active-height;
     }
@@ -39,9 +37,10 @@ $pill-active-radius: 6px;
       margin-right: $grid-buffer-x;
     }
   }
-  .high { @include theme("background", "rank-high-light"); }
-  .low { @include theme("background", "rank-low-light"); }
-  .high, .low {
+  .high { @include theme("background", "rank-high"); }
+  .low { @include theme("background", "rank-low"); }
+  .other { @include theme("background", "rank-other"); }
+  .high, .low, .other {
     flex: 1 auto;
     border-radius: $pill-radius;
     height: $pill-height;

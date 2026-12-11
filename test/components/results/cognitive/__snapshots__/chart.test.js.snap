@@ -1,8 +1,15 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`Results.CognitiveChart renders component 1`] = `
+exports[`Results.CognitiveChart benchmark colors cells with a match score high and the rest low 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 >
   <div
     className="container"
@@ -31,7 +38,7 @@ exports[`Results.CognitiveChart renders component 1`] = `
             className="low"
           />
           <div
-            className="active low"
+            className="active high"
           />
           <div
             className="high"
@@ -49,7 +56,99 @@ exports[`Results.CognitiveChart renders component 1`] = `
             className="high"
           />
           <div
-            className="high"
+            className="low"
+          />
+        </div>
+      </div>
+      <div
+        className="scale"
+      >
+        <div>
+          1
+        </div>
+        <div>
+          2
+        </div>
+        <div>
+          3
+        </div>
+        <div>
+          4
+        </div>
+        <div>
+          5
+        </div>
+        <div>
+          6
+        </div>
+        <div>
+          7
+        </div>
+        <div>
+          8
+        </div>
+        <div>
+          9
+        </div>
+        <div>
+          10
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
+exports[`Results.CognitiveChart renders component 1`] = `
+<div
+  className="traitify--container traitify--color-scheme-light"
+>
+  <div
+    className="container"
+  >
+    <div
+      className="p"
+    >
+      This illustrates the cognitive-survey-name measurements based on the answers to a series of abstract general mental ability questions
+    </div>
+    <div
+      className="chart"
+    >
+      <div
+        className="grid"
+      >
+        <div
+          className="row"
+        >
+          <div
+            className="other"
+          />
+          <div
+            className="other"
+          />
+          <div
+            className="other"
+          />
+          <div
+            className="active other"
+          />
+          <div
+            className="other"
+          />
+          <div
+            className="other"
+          />
+          <div
+            className="other"
+          />
+          <div
+            className="other"
+          />
+          <div
+            className="other"
+          />
+          <div
+            className="other"
           />
         </div>
       </div>
@@ -114,34 +213,34 @@ exports[`Results.CognitiveChart renders component if legacy enabled outside dash
           className="row"
         >
           <div
-            className="low"
+            className="other"
           />
           <div
-            className="low"
+            className="other"
           />
           <div
-            className="low"
+            className="other"
           />
           <div
-            className="active low"
+            className="active other"
           />
           <div
-            className="high"
+            className="other"
           />
           <div
-            className="high"
+            className="other"
           />
           <div
-            className="high"
+            className="other"
           />
           <div
-            className="high"
+            className="other"
           />
           <div
-            className="high"
+            className="other"
           />
           <div
-            className="high"
+            className="other"
           />
         </div>
       </div>

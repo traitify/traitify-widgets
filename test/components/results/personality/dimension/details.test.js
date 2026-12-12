@@ -1,6 +1,6 @@
 import Component from "components/results/personality/dimension/details";
 import ComponentHandler from "support/component-handler";
-import {mockGuide, useAssessment, useGuide} from "support/container/http";
+import {mockGuide, useAssessment, useBenchmarkFallback, useGuide} from "support/container/http";
 import {mockOption} from "support/container/options";
 import assessment from "support/data/assessment/personality/dimension-based";
 import guide from "support/data/guide.json";
@@ -11,6 +11,7 @@ describe("PersonalityDimensionDetails", () => {
   let props;
 
   useContainer({assessmentID: assessment.id});
+  useBenchmarkFallback();
   useAssessment(assessment);
   useGuide(guide, {assessmentID: assessment.id});
 

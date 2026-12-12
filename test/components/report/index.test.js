@@ -1,6 +1,6 @@
 import Component from "components/report";
 import ComponentHandler from "support/component-handler";
-import {mockAssessment} from "support/container/http";
+import {mockAssessment, useBenchmarkFallback} from "support/container/http";
 import {mockOption} from "support/container/options";
 import assessment from "support/data/assessment/personality/completed";
 import useContainer from "support/hooks/use-container";
@@ -13,6 +13,7 @@ describe("Report", () => {
   let component;
 
   useContainer();
+  useBenchmarkFallback();
 
   beforeEach(() => {
     container.assessmentID = assessment.id;

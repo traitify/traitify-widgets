@@ -2,7 +2,12 @@ import {act} from "react-test-renderer";
 import Dropdown from "components/common/dropdown";
 import Component from "components/results/recommendation/list";
 import ComponentHandler from "support/component-handler";
-import {mockAssessment, mockRecommendation, useAssessment} from "support/container/http";
+import {
+  mockAssessment,
+  mockRecommendation,
+  useAssessment,
+  useBenchmarkFallback
+} from "support/container/http";
 import {mockOption} from "support/container/options";
 import assessment from "support/data/assessment/personality/completed";
 import orderRecommendation from "support/data/recommendation/personality/completed";
@@ -14,6 +19,7 @@ describe("Results.RecommendationList", () => {
   let component;
 
   useContainer({assessmentID: assessment.id});
+  useBenchmarkFallback();
   useAssessment(assessment);
 
   describe("callbacks", () => {

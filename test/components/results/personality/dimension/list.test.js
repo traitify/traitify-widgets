@@ -1,6 +1,6 @@
 import Component from "components/results/personality/dimension/list";
 import ComponentHandler from "support/component-handler";
-import {mockAssessment, useAssessment} from "support/container/http";
+import {mockAssessment, useAssessment, useBenchmarkFallback} from "support/container/http";
 import {mockOption} from "support/container/options";
 import assessment from "support/data/assessment/personality/dimension-based";
 import useContainer from "support/hooks/use-container";
@@ -12,6 +12,7 @@ describe("PersonalityDimensionList", () => {
   let component;
 
   useContainer({assessmentID: assessment.id});
+  useBenchmarkFallback();
   useAssessment(assessment);
 
   describe("callbacks", () => {

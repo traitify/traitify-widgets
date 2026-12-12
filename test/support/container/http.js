@@ -189,6 +189,19 @@ export const mockBenchmark = (benchmark, {id} = {}) => {
   });
 };
 
+// NOTE: Fallback so results without a mocked benchmark load none, instead of an unmocked fetch
+export const mockBenchmarkFallback = () => mockFetch({
+  append: true,
+  key: "benchmark-fallback",
+  request: (url, options) => {
+    if(!url.includes("/recommendations/graphql")) { return false; }
+    if(options.method !== "POST") { return false; }
+
+    return (options.body || "").includes("getDimensionRangeBenchmark");
+  },
+  response: () => ({data: {getDimensionRangeBenchmark: null}})
+});
+
 export const mockCareers = (careers, {assessmentID: _assessmentID, page} = {}) => {
   const assessmentID = _assessmentID || container.assessmentID;
 
@@ -689,6 +702,7 @@ export const useRecommendation = (...options) => {
 export const useRjpAssessment = (...options) => {
   beforeEach(() => { mockRjpAssessment(...options); });
 };
+export const useBenchmarkFallback = () => { beforeEach(() => { mockBenchmarkFallback(); }); };
 export const useSettings = (...options) => { beforeEach(() => { mockSettings(...options); }); };
 export const useTranslations = (...options) => {
   beforeEach(() => { mockTranslations(...options); });

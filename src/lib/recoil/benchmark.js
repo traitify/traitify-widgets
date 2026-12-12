@@ -11,6 +11,7 @@ import {
   localeState,
   safeCacheKeyState
 } from "./base";
+import {orderState} from "./order";
 
 export const benchmarkQuery = selector({
   get: async({get}) => {
@@ -51,4 +52,16 @@ export const benchmarkTagState = selector({
     return dig(assessment, "recommendation", "benchmark_tag");
   },
   key: "benchmark/tag"
+});
+
+// NOTE: Only loads the benchmark once the order is completed, so surveys don't request it
+export const resultsBenchmarkQuery = selector({
+  get: ({get}) => {
+    const loadable = get(noWait(orderState));
+    const order = loadable.state === "hasValue" ? loadable.contents : null;
+    if(!order || order.status !== "completed") { return null; }
+
+    return get(benchmarkQuery);
+  },
+  key: "benchmark/results"
 });

@@ -13,7 +13,8 @@ import {
   mockAssessmentStarted,
   mockAssessmentSubmit,
   mockSettings,
-  mockTranslations
+  mockTranslations,
+  useBenchmarkFallback
 } from "support/container/http";
 import {mockOption, useOption} from "support/container/options";
 import _completedAssessment from "support/data/assessment/personality/completed";
@@ -47,6 +48,7 @@ describe("Survey.Personality", () => {
   );
 
   useContainer();
+  useBenchmarkFallback();
   useGlobalMock(console, "warn");
   useGlobalMock(document, "createElement");
 

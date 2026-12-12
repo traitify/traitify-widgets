@@ -5,7 +5,8 @@ import {
   mockAssessment,
   mockCognitiveAssessment,
   mockExternalAssessment,
-  mockRecommendation
+  mockRecommendation,
+  useBenchmarkFallback
 } from "support/container/http";
 import cognitive from "support/data/assessment/cognitive/completed";
 import cognitiveIncomplete from "support/data/assessment/cognitive/incomplete";
@@ -25,6 +26,7 @@ describe("Default", () => {
   let component;
 
   useContainer();
+  useBenchmarkFallback();
 
   describe("recommendation", () => {
     let recommendation;

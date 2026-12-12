@@ -1,6 +1,11 @@
 import Component from "components/report/manager";
 import ComponentHandler from "support/component-handler";
-import {mockAssessment, mockGenericAssessment, mockRjpAssessment} from "support/container/http";
+import {
+  mockAssessment,
+  mockGenericAssessment,
+  mockRjpAssessment,
+  useBenchmarkFallback
+} from "support/container/http";
 import {mockOption, useOption} from "support/container/options";
 import genericAssessment from "support/data/assessment/generic/completed";
 import assessment from "support/data/assessment/personality/completed";
@@ -21,6 +26,7 @@ describe("Report.Manager", () => {
   let component;
 
   useContainer();
+  useBenchmarkFallback();
 
   describe("showRecommendationList", () => {
     useOption("showRecommendationList", true);

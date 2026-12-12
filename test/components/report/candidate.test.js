@@ -4,7 +4,8 @@ import {
   mockAssessment,
   mockGenericAssessment,
   mockRjpAssessment,
-  mockSettings
+  mockSettings,
+  useBenchmarkFallback
 } from "support/container/http";
 import {mockOption} from "support/container/options";
 import genericAssessment from "support/data/assessment/generic/completed";
@@ -25,6 +26,7 @@ describe("Report.Candidate", () => {
   let component;
 
   useContainer();
+  useBenchmarkFallback();
 
   it("renders generic component", async() => {
     container.assessmentID = genericAssessment.id;

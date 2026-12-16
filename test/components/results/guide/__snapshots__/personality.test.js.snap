@@ -3,6 +3,13 @@
 exports[`Results.Guide.Personality renders component 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 >
   <div
     className="container"
@@ -485,6 +492,13 @@ These personality characteristics provide the basis for asking a particular sequ
 exports[`Results.Guide.Personality renders component with combined prop 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 >
   <div
     className="container combined"
@@ -726,6 +740,13 @@ These personality characteristics provide the basis for asking a particular sequ
 exports[`Results.Guide.Personality renders component without show more 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 >
   <div
     className="container"
@@ -951,18 +972,39 @@ exports[`Results.Guide.Personality renders component without show more 1`] = `
 exports[`Results.Guide.Personality renders nothing if disabled 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 />
 `;
 
 exports[`Results.Guide.Personality renders nothing if guide not ready 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 />
 `;
 
 exports[`Results.Guide.Personality renders nothing if no competencies 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 />
 `;
 
@@ -975,6 +1017,13 @@ exports[`Results.Guide.Personality renders nothing if results not ready 1`] = `
 exports[`Results.Guide.Personality toggles expanded intro 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 >
   <div
     className="container"
@@ -1223,6 +1272,13 @@ These personality characteristics provide the basis for asking a particular sequ
 exports[`Results.Guide.Personality toggles question content 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 >
   <div
     className="container"
@@ -1494,6 +1550,13 @@ What do they do to stop themselves getting stuck on the 'middle way' of doing th
 exports[`Results.Guide.Personality updates activeCompetency 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 >
   <div
     className="container"
@@ -1735,6 +1798,13 @@ These personality characteristics provide the basis for asking a particular sequ
 exports[`Results.Guide.Personality updates activeCompetency through select 1`] = `
 <div
   className="traitify--container traitify--color-scheme-light"
+  style={
+    {
+      "--private-traitify-data-rank-high": "#29B770",
+      "--private-traitify-data-rank-low": "#FFCC3B",
+      "--private-traitify-data-rank-medium": "#EF615E",
+    }
+  }
 >
   <div
     className="container"

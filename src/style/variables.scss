@@ -43,7 +43,6 @@ $-traitify-red: #CB4E4E;
 $-traitify-red-dark: #9A3B3B;
 
 $-aquamarine: #3BCEAC;
-$-aquamarine-light: #89E2CD;
 $-black: #555555;
 $-blue: $-traitify-blue;
 $-gray: #D6D6D6;
@@ -53,11 +52,9 @@ $-gray-muted: #ECECEC;
 $-gray-muted-dark: #444444;
 $-green: #2FB656;
 $-red: $-traitify-red;
-$-red-light: #FEA7AB;
 $-white: #FFFFFF;
 $-white-gray: #F5F5F5;
 $-yellow: #F9BC4F;
-$-yellow-light: #FBD288;
 
 $-border-color: $-gray;
 $-secondary-color: $-gray-dark;
@@ -86,13 +83,9 @@ $color-scheme-dark: (
   "progress-bar": $-theme-color,
   "success": $-green,
   "rank-high": $-aquamarine,
-  "rank-high-light": $-aquamarine-light,
   "rank-low": $-red,
-  "rank-low-light": $-red-light,
   "rank-medium": $-yellow,
-  "rank-medium-light": $-yellow-light,
-  "rank-other": $-white,
-  "rank-other-light": $-gray,
+  "rank-other": $-gray,
   "secondary": $-secondary-color,
   "text": $-white,
   "text-light": $-white,
@@ -120,13 +113,9 @@ $color-scheme-light: (
   "not-me": $-traitify-red,
   "progress-bar": $-theme-color,
   "rank-high": $-aquamarine,
-  "rank-high-light": $-aquamarine-light,
   "rank-low": $-red,
-  "rank-low-light": $-red-light,
   "rank-medium": $-yellow,
-  "rank-medium-light": $-yellow-light,
-  "rank-other": $-black,
-  "rank-other-light": $-black,
+  "rank-other": $-gray,
   "secondary": $-secondary-color,
   "success": $-green,
   "text": $-black,

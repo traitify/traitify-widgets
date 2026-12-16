@@ -2,11 +2,7 @@ import times from "./array/times";
 import dig from "./object/dig";
 import sortByTypePosition from "./sort-by-type-position";
 
-const defaultRanks = [
-  {color: "#29B770", rank: "high"},
-  {color: "#FFCC3B", rank: "medium"},
-  {color: "#EF615E", rank: "low"}
-];
+const defaultRanks = [{rank: "high"}, {rank: "medium"}, {rank: "low"}];
 
 const defaultRanges = [
   {matchScore: 5, maxScore: 3, minScore: 1},
@@ -25,7 +21,7 @@ const rankFromRange = ({matchScore: score}) => {
 const findRank = ({range, ranks}) => {
   const key = rankFromRange(range);
 
-  return ranks.find(({rank}) => rank === key) || {color: "black", rank: key};
+  return ranks.find(({rank}) => rank === key) || {rank: key};
 };
 
 export function findCompetency({guide, typeID}) {
@@ -37,7 +33,6 @@ export function ranksFromBenchmark(benchmark) {
   if(!benchmark) { return defaultRanks; }
 
   return ["High", "Medium", "Low"].map((rank) => ({
-    color: benchmark[`hexColor${rank}`],
     label: benchmark[`hexColor${rank}Label`],
     rank: rank.toLowerCase()
   }));
@@ -83,10 +78,10 @@ export function combine({benchmark, guide, order, types}) {
 
 export function createColumns(options) {
   return combine(options).map(({ranges, score, ...column}) => {
-    const data = Array(10).fill().map(() => ({color: "black", rank: "other"}));
+    const data = Array(10).fill().map(() => ({rank: "other"}));
 
-    ranges.forEach(({color, max, min, rank}) => {
-      times(max - min + 1).forEach((index) => { data[index + min - 1] = {color, rank}; });
+    ranges.forEach(({max, min, rank}) => {
+      times(max - min + 1).forEach((index) => { data[index + min - 1] = {rank}; });
     });
 
     data[score - 1].active = true;

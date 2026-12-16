@@ -2,9 +2,10 @@
 @use "mixins" as *;
 
 // Private - only used by the placeholders in this file
+// NOTE: --private-traitify-data-* lets the container's Theme set runtime defaults (ex. benchmark colors)
 @mixin -set-variables($variables) {
   @each $name, $value in $variables {
-    --private-traitify-#{$name}: var(--traitify-#{$name}, #{$value});
+    --private-traitify-#{$name}: var(--traitify-#{$name}, var(--private-traitify-data-#{$name}, #{$value}));
   }
 }
 

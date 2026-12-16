@@ -2,7 +2,7 @@ import {act} from "react-test-renderer";
 import Component from "components/results/guide/client";
 import mutable from "lib/common/object/mutable";
 import ComponentHandler from "support/component-handler";
-import {mockGuide, useAssessment} from "support/container/http";
+import {mockGuide, useAssessment, useBenchmarkFallback} from "support/container/http";
 import {mockOption} from "support/container/options";
 import assessment from "support/data/assessment/personality/completed";
 import _guide from "support/data/guide.json";
@@ -13,6 +13,7 @@ describe("Results.Guide.Client", () => {
   let guide;
 
   useContainer({assessmentID: assessment.id});
+  useBenchmarkFallback();
   useAssessment(assessment);
 
   beforeEach(() => {

@@ -1,6 +1,6 @@
 {
   "name": "traitify-widgets",
-  "version": "3.14.2",
+  "version": "3.14.3",
   "author": "Traitify <support@traitify.com> (www.traitify.com)",
   "description": "Traitiy Widgets",
   "exports": {
@@ -40,6 +40,7 @@
     "traitify:lint": "eslint {src,test}",
     "traitify:jest": "NODE_OPTIONS='--experimental-vm-modules --disable-warning=ExperimentalWarning' jest --config test/jest.config.js",
     "traitify:test": "npm run traitify:jest -- --coverage",
+    "traitify:test:warnings": "npm run traitify:jest -- --verbose 2>&1 | grep -E -A 3 '^\\s*console\\.(error|warn)\\s*$' || echo 'No console warnings'",
     "traitify:test:watch": "npm run traitify:jest -- --watch"
   },
   "devDependencies": {

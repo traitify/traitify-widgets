@@ -1,7 +1,13 @@
 import Component from "components/results/personality/archetype/heading";
 import mutable from "lib/common/object/mutable";
 import ComponentHandler from "support/component-handler";
-import {mockAssessment, mockDeck, useAssessment, useDeck} from "support/container/http";
+import {
+  mockAssessment,
+  mockDeck,
+  useAssessment,
+  useBenchmarkFallback,
+  useDeck
+} from "support/container/http";
 import {useOption} from "support/container/options";
 import assessment from "support/data/assessment/personality/dimension-based";
 import deck from "support/data/survey/personality/big-five";
@@ -29,6 +35,7 @@ describe("PersonalityArchetypeHeading", () => {
   let component;
 
   useContainer({assessmentID: assessment.id});
+  useBenchmarkFallback();
   useAssessment(assessment);
   useDeck(deck);
 

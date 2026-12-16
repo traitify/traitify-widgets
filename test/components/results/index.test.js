@@ -4,7 +4,8 @@ import {
   mockAssessment,
   mockCognitiveAssessment,
   mockRjpAssessment,
-  mockSettings
+  mockSettings,
+  useBenchmarkFallback
 } from "support/container/http";
 import {mockOption} from "support/container/options";
 import cognitive from "support/data/assessment/cognitive/completed";
@@ -28,6 +29,7 @@ describe("Results", () => {
   let component;
 
   useContainer();
+  useBenchmarkFallback();
 
   afterEach(() => {
     delete container.assessmentID;

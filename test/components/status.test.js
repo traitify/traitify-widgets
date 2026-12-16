@@ -8,7 +8,8 @@ import {
   mockCognitiveAssessment,
   mockExternalAssessment,
   mockOrder,
-  mockRecommendation
+  mockRecommendation,
+  useBenchmarkFallback
 } from "support/container/http";
 import {mockOption} from "support/container/options";
 import cognitive from "support/data/assessment/cognitive/completed";
@@ -32,6 +33,7 @@ describe("Status", () => {
   let order;
 
   useContainer();
+  useBenchmarkFallback();
 
   describe("callbacks", () => {
     it("triggers initialization", async() => {

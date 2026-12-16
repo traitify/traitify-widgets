@@ -2,7 +2,12 @@ import {createRef} from "react";
 import useBenchmarkID from "lib/hooks/use-benchmark-id";
 import useRecommendation from "lib/hooks/use-recommendation";
 import ComponentHandler from "support/component-handler";
-import {mockAssessment, mockRecommendation, useAssessment} from "support/container/http";
+import {
+  mockAssessment,
+  mockRecommendation,
+  useAssessment,
+  useBenchmarkFallback
+} from "support/container/http";
 import assessment from "support/data/assessment/personality/completed";
 import orderRecommendation from "support/data/recommendation/personality/completed";
 import useContainer from "support/hooks/use-container";
@@ -19,6 +24,7 @@ describe("useBenchmarkID", () => {
   }
 
   useContainer({assessmentID: assessment.id});
+  useBenchmarkFallback();
   useAssessment(assessment);
 
   beforeEach(() => {

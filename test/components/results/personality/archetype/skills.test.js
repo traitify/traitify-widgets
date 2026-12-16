@@ -2,7 +2,7 @@ import {act} from "react-test-renderer";
 import Component from "components/results/personality/archetype/skills";
 import mutable from "lib/common/object/mutable";
 import ComponentHandler from "support/component-handler";
-import {mockAssessment} from "support/container/http";
+import {mockAssessment, useBenchmarkFallback} from "support/container/http";
 import {mockOption} from "support/container/options";
 import _assessment from "support/data/assessment/personality/dimension-based";
 import useContainer from "support/hooks/use-container";
@@ -32,6 +32,7 @@ describe("PersonalityArchetypeSkills", () => {
   let component;
 
   useContainer();
+  useBenchmarkFallback();
 
   beforeEach(() => {
     assessment = mutable(_assessment);

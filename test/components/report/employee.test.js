@@ -1,6 +1,11 @@
 import Component from "components/report/employee";
 import ComponentHandler from "support/component-handler";
-import {mockAssessment, mockGenericAssessment, mockRjpAssessment} from "support/container/http";
+import {
+  mockAssessment,
+  mockGenericAssessment,
+  mockRjpAssessment,
+  useBenchmarkFallback
+} from "support/container/http";
 import {mockOption} from "support/container/options";
 import genericAssessment from "support/data/assessment/generic/completed";
 import assessment from "support/data/assessment/personality/completed";
@@ -18,6 +23,7 @@ describe("Report.Employee", () => {
   let component;
 
   useContainer();
+  useBenchmarkFallback();
 
   it("renders generic component", async() => {
     container.assessmentID = genericAssessment.id;

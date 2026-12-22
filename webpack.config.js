@@ -2,19 +2,19 @@ const ESLintPlugin = require("eslint-webpack-plugin");
 const webpack = require("webpack");
 const path = require("path");
 
-// NOTE: Wraps a stylesheet so its layers won't merge with the host page and break
-const wrapInLayer = (name) => ({
-  postcssPlugin: "wrap-in-layer",
+// NOTE: Nests a stylesheet's layers so they won't merge with the host page and break
+const nestLayers = (name) => ({
+  postcssPlugin: "nest-layers",
   Once(root, {AtRule}) {
-    const layer = new AtRule({name: "layer", params: name});
-    const nodes = root.nodes.slice();
+    const layers = root.nodes.filter((node) => node.type === "atrule" && node.name === "layer");
+    if(layers.length === 0) { return; }
 
-    root.removeAll();
-    layer.append(nodes);
-    root.append(layer);
+    const wrapper = new AtRule({name: "layer", params: name});
+
+    layers[0].before(wrapper);
+    wrapper.append(layers);
   }
 });
-wrapInLayer.postcss = true;
 
 module.exports = (_env) => {
   const env = _env || {};
@@ -118,7 +118,7 @@ module.exports = (_env) => {
               loader: "postcss-loader",
               options: {
                 postcssOptions: {
-                  plugins: [wrapInLayer("crosschq")]
+                  plugins: [nestLayers("crosschq")]
                 },
                 sourceMap: cssMaps
               }

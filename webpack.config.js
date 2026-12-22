@@ -2,6 +2,20 @@ const ESLintPlugin = require("eslint-webpack-plugin");
 const webpack = require("webpack");
 const path = require("path");
 
+// NOTE: Wraps a stylesheet so its layers won't merge with the host page and break
+const wrapInLayer = (name) => ({
+  postcssPlugin: "wrap-in-layer",
+  Once(root, {AtRule}) {
+    const layer = new AtRule({name: "layer", params: name});
+    const nodes = root.nodes.slice();
+
+    root.removeAll();
+    layer.append(nodes);
+    root.append(layer);
+  }
+});
+wrapInLayer.postcss = true;
+
 module.exports = (_env) => {
   const env = _env || {};
   const environment = process.env.NODE_ENV || "development";
@@ -96,7 +110,17 @@ module.exports = (_env) => {
               loader: "css-loader",
               options: {
                 sourceMap: cssMaps,
-                modules: false
+                modules: false,
+                importLoaders: 1
+              }
+            },
+            {
+              loader: "postcss-loader",
+              options: {
+                postcssOptions: {
+                  plugins: [wrapInLayer("crosschq")]
+                },
+                sourceMap: cssMaps
               }
             }
           ]
